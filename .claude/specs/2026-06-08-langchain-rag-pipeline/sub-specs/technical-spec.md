@@ -75,6 +75,7 @@ dev       = "streamlit run src/langchain_rag/app.py"
 unit-test = "pytest tests/"
 test      = "uv run task unit-test"
 lint      = "ruff check ."
+format    = "black ."
 ```
 
 ## External Dependencies
@@ -125,6 +126,10 @@ lint      = "ruff check ."
 
 - **ruff** — linter *(dev)*
   - Justification: fast Python linter consistent with project standards
+  - Version: latest stable
+
+- **black** — formatter *(dev)*
+  - Justification: consistent code formatting via `uv run task format`
   - Version: latest stable
 
 - **taskipy** — task runner *(dev)*

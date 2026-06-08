@@ -2,7 +2,7 @@
 
 > Spec: LangChain RAG Pipeline
 > Created: 2026-06-08
-> Status: draft
+> Status: approved
 
 ## Overview
 

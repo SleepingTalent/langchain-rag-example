@@ -1,0 +1,43 @@
+[project]
+name = "langchain-rag"
+version = "0.1.0"
+description = "RAG pipeline using LangChain LCEL, ChromaDB, Ollama, and Streamlit"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-core",
+    "langchain-ollama",
+    "langchain-chroma",
+    "langchain-community",
+    "langchain-text-splitters",
+    "langsmith",
+    "streamlit",
+    "pydantic-settings",
+    "pypdf",
+    "chromadb",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-mock",
+    "ruff",
+    "black",
+    "taskipy",
+]
+
+[tool.taskipy.tasks]
+dev       = "streamlit run src/langchain_rag/app.py"
+unit-test = "pytest tests/"
+test      = "uv run task unit-test"
+lint      = "ruff check ."
+format    = "black ."
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/langchain_rag"]
