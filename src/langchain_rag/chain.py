@@ -34,7 +34,7 @@ def build_chain(settings: Settings) -> Runnable:
         embedding_function=embeddings,
         client=client,
     )
-    retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
+    retriever = vectorstore.as_retriever(search_kwargs={"k": 8})
     prompt = ChatPromptTemplate.from_template(PROMPT_TEMPLATE)
     llm = ChatOllama(model=settings.chat_model, base_url=settings.ollama_base_url)
 
