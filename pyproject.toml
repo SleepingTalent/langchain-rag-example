@@ -26,11 +26,13 @@ dev = [
 ]
 
 [tool.taskipy.tasks]
-dev       = "streamlit run src/langchain_rag/app.py"
-unit-test = "pytest tests/"
-test      = "uv run task unit-test"
-lint      = "ruff check ."
-format    = "black ."
+dev         = "streamlit run src/langchain_rag/app.py"
+stack-start = "docker compose up --build"
+stack-stop  = "docker compose down"
+unit-test   = "pytest tests/"
+test        = "uv run task unit-test"
+lint        = "ruff check ."
+format      = "black ."
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

@@ -81,7 +81,7 @@ The defaults work out of the box on Mac and Linux. Key variables:
 ### 2. Build and start
 
 ```bash
-docker compose up --build
+uv run task stack-start
 ```
 
 This builds the app image and starts two containers:
@@ -100,7 +100,7 @@ Open [http://localhost:8501](http://localhost:8501) in your browser:
 ### 4. Stop
 
 ```bash
-docker compose down
+uv run task stack-stop
 ```
 
 To also remove the stored vector data:
@@ -152,11 +152,13 @@ Open [http://localhost:8501](http://localhost:8501).
 ### Available tasks
 
 ```bash
-uv run task dev        # start the Streamlit app locally (no Docker)
-uv run task unit-test  # run the unit test suite
-uv run task test       # alias for unit-test
-uv run task lint       # run ruff linter
-uv run task format     # run black formatter
+uv run task stack-start  # build and start the full Docker stack
+uv run task stack-stop   # stop the Docker stack
+uv run task dev          # start the Streamlit app locally (no Docker)
+uv run task unit-test    # run the unit test suite
+uv run task test         # alias for unit-test
+uv run task lint         # run ruff linter
+uv run task format       # run black formatter
 ```
 
 ### Run tests
