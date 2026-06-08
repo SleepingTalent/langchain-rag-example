@@ -1,3 +1,0 @@
-# Spec Summary (Lite)
-
-A locally-running LangChain RAG pipeline: `ingestor.py` loads `.pdf`/`.txt` files via LangChain document loaders, chunks with `RecursiveCharacterTextSplitter`, and stores embeddings in ChromaDB via `OllamaEmbeddings` + `Chroma`; `chain.py` wires an LCEL chain (`retriever | prompt | ChatOllama | StrOutputParser`) that streams answers into a Streamlit UI. LangSmith tracing is enabled via env vars only; `config.py` uses Pydantic `BaseSettings`; all failure modes surface actionable messages without stack traces; tests use `pytest` + `pytest-mock`; tasks run via `uv run task unit-test`.
