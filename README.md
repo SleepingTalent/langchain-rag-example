@@ -9,7 +9,7 @@ graph TD
     subgraph Docker["Docker"]
         App["streamlit\nStreamlit UI\n:8501"]
         ChromaDB["chromadb\nChromaDB\n:8000"]
-        Volume[("chroma_data\nvolume")]
+        Volume[("chroma-data\nvolume")]
     end
 
     Host["Host Machine\nOllama\n:11434"]
@@ -18,7 +18,7 @@ graph TD
     Browser -->|HTTP| App
     App -->|embed / chat API| Host
     App -->|store / query vectors| ChromaDB
-    App -.->|traces| LangSmith
+    App -->|traces| LangSmith
     ChromaDB --- Volume
 ```
 
