@@ -23,13 +23,15 @@ dev = [
     "ruff",
     "black",
     "taskipy",
+    "ragas",
 ]
 
 [tool.taskipy.tasks]
 dev         = "streamlit run src/langchain_rag/app.py"
 stack-start = "docker compose up --build"
 stack-stop  = "docker compose down"
-unit-test   = "pytest tests/"
+unit-test   = "pytest tests/ --ignore=tests/evaluation"
+ragas-eval  = "pytest tests/evaluation -v -s"
 test        = "uv run task unit-test"
 lint        = "ruff check ."
 format      = "black ."
