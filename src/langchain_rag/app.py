@@ -3,6 +3,9 @@ from pathlib import Path
 
 import httpx
 import streamlit as st
+from dotenv import load_dotenv
+
+load_dotenv()
 from langchain_core.exceptions import LangChainException
 
 from langchain_rag.chain import build_chain
